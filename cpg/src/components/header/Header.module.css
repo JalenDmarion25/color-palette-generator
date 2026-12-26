@@ -1,7 +1,7 @@
 .header {
   width: 100%;
-  border-bottom: 1px solid var(--border);
   background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
 }
 
 .container {
@@ -14,77 +14,138 @@
   min-height: 72px;
   margin: 0 auto;
   padding: 0 32px;
-  box-sizing: border-box;
 }
 
 /* Branding */
 
 .logo {
-  font-size: 24px;
-  font-weight: var(--font-bold);
-  letter-spacing: -0.5px;
-  color: var(--text-h);
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-/* Navigation */
-
-.navigation {
   display: flex;
   align-items: center;
-  gap: 24px;
-}
-
-.navLink {
-  font-size: 16px;
-  font-weight: var(--font-medium);
-  color: var(--text);
+  flex-shrink: 0;
   text-decoration: none;
-  transition: color 150ms ease;
 }
 
-.navLink:hover {
-  color: var(--text-h);
+.logo picture {
+  display: flex;
+  align-items: center;
 }
 
-.navLink.active {
-  color: var(--accent);
+.logoImage {
+  display: block;
+  width: 240px;
+  height: auto;
+  object-fit: contain;
 }
 
-.logo:focus-visible,
-.navLink:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-/* Header actions */
+/* Palette controls */
 
 .actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
 
-/* Responsive styling */
+.historyControls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Buttons */
+
+.iconButton,
+.copyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 10px;
+
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+
+  color: var(--text-h);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: var(--font-medium);
+
+  cursor: pointer;
+  transition: background-color 150ms ease,
+              opacity 150ms ease;
+}
+
+.iconButton {
+  width: 44px;
+}
+
+.iconButton img,
+.copyButton img {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+.iconButton:hover:not(:disabled),
+.copyButton:hover:not(:disabled) {
+  background-color: var(--accent-bg);
+}
+
+.iconButton:disabled,
+.copyButton:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.iconButton:focus-visible,
+.copyButton:focus-visible,
+.logo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Copy palette */
+
+.copyButton {
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* Divider */
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background-color: var(--border);
+}
+
+/* Mobile */
 
 @media (max-width: 768px) {
   .container {
     min-height: 64px;
     padding: 0 16px;
-    gap: 16px;
-    flex-wrap: wrap;
+    gap: 12px;
   }
 
-  .logo {
-    font-size: 20px;
+  .logoImage {
+    width: 80px;
   }
 
-  .navigation {
-    gap: 16px;
+  .actions {
+    gap: 8px;
   }
 
-  .navLink {
-    font-size: 14px;
+  .historyControls {
+    gap: 4px;
+  }
+
+  .copyLabel {
+    display: none;
+  }
+
+  .copyButton {
+    width: 44px;
   }
 }
